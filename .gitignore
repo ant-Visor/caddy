@@ -1,0 +1,3 @@
+.env
+# real site definitions are per-server; only the *.example templates are tracked
+sites/*.caddy

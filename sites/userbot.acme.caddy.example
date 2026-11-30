@@ -1,0 +1,12 @@
+# Case A: Caddy obtains and renews a Let's Encrypt certificate itself.
+# Needs: DNS A record -> this server, ports 80 and 443 reachable from the internet.
+# Copy to sites/userbot.caddy and set your domain.
+bot.example.com {
+  encode zstd gzip
+  reverse_proxy 127.0.0.1:8080
+
+  # Use the staging CA while testing to avoid Let's Encrypt rate limits (certificate is untrusted):
+  # tls {
+  #   ca https://acme-staging-v02.api.letsencrypt.org/directory
+  # }
+}

@@ -1,0 +1,30 @@
+# Standalone TLS front for one server (any services, not only the userbot).
+# Deployed once per server, independent of every application compose project.
+name: caddy
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: caddy
+    # Host network: binds 80/443 (tcp+udp) directly and reaches applications that publish
+    # on the loopback address (e.g. 127.0.0.1:8080). Linux hosts only.
+    network_mode: host
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./sites:/etc/caddy/sites:ro
+      # Certificate files for sites that use `tls <cert> <key>`.
+      # ./certs by default; set CERTS_DIR=/etc/letsencrypt to reuse certbot certificates.
+      - ${CERTS_DIR:-./certs}:/certs:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+
+volumes:
+  # External, so certificates survive `docker compose down -v` and re-cloning this repository.
+  # Create once: docker volume create ub_caddy_data ub_caddy_config   (names come from .env)
+  caddy_data:
+    external: true
+    name: ${CADDY_DATA_VOLUME:-caddy_data}
+  caddy_config:
+    external: true
+    name: ${CADDY_CONFIG_VOLUME:-caddy_config}

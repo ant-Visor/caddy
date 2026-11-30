@@ -1,0 +1,12 @@
+# Case B: you already have a certificate (certbot, wildcard, other CA, origin certificate).
+# Copy to sites/userbot.caddy, set your domain, keep ONE tls line.
+bot.example.com {
+  # CERTS_DIR=./certs  (files certs/fullchain.pem and certs/privkey.pem)
+  tls /certs/fullchain.pem /certs/privkey.pem
+
+  # CERTS_DIR=/etc/letsencrypt  (certbot)
+  # tls /certs/live/bot.example.com/fullchain.pem /certs/live/bot.example.com/privkey.pem
+
+  encode zstd gzip
+  reverse_proxy 127.0.0.1:8080
+}
