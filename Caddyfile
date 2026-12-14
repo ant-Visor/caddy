@@ -1,7 +1,5 @@
-# Global options (optional). Uncomment and keep this block FIRST in the file.
-# {
-#   email you@example.com
-# }
-
-# One file per site in ./sites. Start from a *.caddy.example template.
-import sites/*.caddy
+{$DOMAIN} {
+	{$TLS}
+	encode zstd gzip
+	reverse_proxy {$UPSTREAM}
+}
